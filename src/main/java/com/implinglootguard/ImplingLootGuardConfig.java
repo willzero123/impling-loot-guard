@@ -27,11 +27,138 @@
  */
 package com.implinglootguard;
 
+import java.awt.Color;
+import net.runelite.client.config.Alpha;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
+import net.runelite.client.config.ConfigItem;
+import net.runelite.client.config.ConfigSection;
 
 @ConfigGroup(ImplingLootGuardConfig.GROUP)
 public interface ImplingLootGuardConfig extends Config
 {
 	String GROUP = "implinglootguard";
+
+	@ConfigSection(
+		name = "Guarded actions",
+		description = "Which left-click actions to block on loot from impling jars",
+		position = 0
+	)
+	String guardedActionsSection = "guardedActions";
+
+	@ConfigSection(
+		name = "Display",
+		description = "Hover text and inventory overlay options",
+		position = 1
+	)
+	String displaySection = "display";
+
+	@ConfigItem(
+		keyName = "guardWearWield",
+		name = "Wear / Wield / Equip",
+		description = "Block left-click Wear, Wield, and Equip on items looted from impling jars",
+		position = 0,
+		section = guardedActionsSection
+	)
+	default boolean guardWearWield()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "guardEat",
+		name = "Eat",
+		description = "Block left-click Eat on food looted from impling jars",
+		position = 1,
+		section = guardedActionsSection
+	)
+	default boolean guardEat()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "guardDrink",
+		name = "Drink",
+		description = "Block left-click Drink on potions and drinks looted from impling jars",
+		position = 2,
+		section = guardedActionsSection
+	)
+	default boolean guardDrink()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "guardUse",
+		name = "Use",
+		description = "Block left-click Use on items looted from impling jars",
+		position = 3,
+		section = guardedActionsSection
+	)
+	default boolean guardUse()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "guardClean",
+		name = "Clean",
+		description = "Block left-click Clean on grimy herbs looted from impling jars",
+		position = 4,
+		section = guardedActionsSection
+	)
+	default boolean guardClean()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "guardClues",
+		name = "Clue scrolls & boxes",
+		description = "Block left-click Read on clue scrolls and Open on scroll boxes looted from impling jars",
+		position = 5,
+		section = guardedActionsSection
+	)
+	default boolean guardClues()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "hoverTextMode",
+		name = "Hover text",
+		description = "Text shown when hovering a guarded item",
+		position = 0,
+		section = displaySection
+	)
+	default HoverTextMode hoverTextMode()
+	{
+		return HoverTextMode.GUARDED;
+	}
+
+	@ConfigItem(
+		keyName = "showOverlay",
+		name = "Show guarded overlay",
+		description = "Highlight guarded impling loot items in your inventory",
+		position = 1,
+		section = displaySection
+	)
+	default boolean showOverlay()
+	{
+		return true;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "overlayColor",
+		name = "Overlay color",
+		description = "Color used to highlight guarded items in your inventory",
+		position = 2,
+		section = displaySection
+	)
+	default Color overlayColor()
+	{
+		return new Color(110, 120, 125, 80);
+	}
 }

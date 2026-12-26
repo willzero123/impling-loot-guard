@@ -56,6 +56,7 @@ import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.game.ItemManager;
+import net.runelite.client.game.ItemVariationMapping;
 import net.runelite.client.input.MouseAdapter;
 import net.runelite.client.input.MouseManager;
 import net.runelite.client.plugins.Plugin;
@@ -103,6 +104,9 @@ public class ImplingLootGuardPlugin extends Plugin
 
 	@Inject
 	private ImplingLootGuardConfig config;
+
+	@Inject
+	private ConfigManager configManager;
 
 	@Inject
 	private OverlayManager overlayManager;
@@ -301,7 +305,7 @@ public class ImplingLootGuardPlugin extends Plugin
 			return false;
 		}
 
-		String primaryAction = getPrimaryInventoryAction(actions);
+		String primaryAction = getPrimaryInventoryAction(itemId, actions);
 		return isGuardedAction(primaryAction, itemId);
 	}
 
@@ -413,9 +417,17 @@ public class ImplingLootGuardPlugin extends Plugin
 		return false;
 	}
 
-	private static String getPrimaryInventoryAction(String[] actions)
+	private String getPrimaryInventoryAction(int itemId, String[] actions)
 	{
-		// Inventory ops 0..2 appear above Use; if none are present, Use is the default left-click.
+		if (Boolean.TRUE.equals(configManager.getConfiguration("runelite", "menuentryswapperplugin", Boolean.class)))
+		{
+			Integer swap = configManager.getConfiguration("menuentryswapper", "item_" + ItemVariationMapping.map(itemId), Integer.class);
+			if (swap != null)
+			{
+				return swap == -1 ? "Use" : (swap >= 0 && swap < actions.length ? actions[swap] : null);
+			}
+		}
+
 		int limit = Math.min(actions.length, 3);
 		for (int i = 0; i < limit; i++)
 		{
